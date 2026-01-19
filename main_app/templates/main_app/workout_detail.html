@@ -1,0 +1,10 @@
+{% extends 'main_app/base.html' %}
+
+{% block content %}
+<h2>{{ workout.name }}</h2>
+<p>{{ workout.description }}</p>
+<p>Difficulty: {{ workout.difficulty }}</p>
+<p>Duration: {{ workout.duration }} minutes</p>
+<a href="{% url 'edit_workout' workout.id %}">Edit</a> |
+<a href="{% url 'delete_workout' workout.id %}">Delete</a>
+{% endblock %}

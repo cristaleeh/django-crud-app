@@ -1,0 +1,12 @@
+{% extends 'main_app/base.html' %}
+
+{% block content %}
+<h2>All Workouts</h2>
+<ul>
+    {% for workout in workouts %}
+        <li>
+            <a href="{% url 'workout_detail' workout.id %}">{{ workout.name }}</a> - {{ workout.difficulty }} - {{ workout.duration }} min
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Tracker</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🏋️ Workout Tracker</h1>
+
+    
+    <form method="POST" class="workout-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Workout</button>
+    </form>
+
+    
+    <div class="workout-list">
+        {% for workout in workouts %}
+            <div class="workout-card">
+                <h3>{{ workout.name }}</h3>
+                <p>⏱ {{ workout.duration }} minutes</p>
+            </div>
+        {% empty %}
+            <p class="empty">No workouts yet. Start crushing goals! 💪</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
